@@ -37,3 +37,18 @@ def test_manifest_file_roundtrip_and_tamper(tmp_path):
     path.write_text('{"version":1,"version":1}', encoding="utf-8")
     with pytest.raises(ValueError, match="duplicate"):
         load_manifest(path)
+
+
+def test_compare_manifests():
+    from neuralcore.experiments import compare_manifests
+
+    a = run_manifest(7, {"lr": 0.1}, [2, 1])
+    b = run_manifest(7, {"lr": 0.2}, [2, 1.5])
+    report = compare_manifests(a, b, 0.5)
+    assert report["passed"] and report["changed_parameters"] == ["lr"]
+    assert report["baseline_sha256"] == a["sha256"]
+    assert not compare_manifests(a, b, 0.25)["passed"]
+    with pytest.raises(ValueError):
+        compare_manifests(a, run_manifest(8, {}, [2, 1]))
+    with pytest.raises(ValueError):
+        compare_manifests(a, b, True)

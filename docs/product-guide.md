@@ -44,3 +44,7 @@ Existing MIT grants remain unchanged. Publicly released preview code is not prop
 ## Manifest storage preview
 
 Call `save_manifest(manifest, path)` and `load_manifest(path)` from `neuralcore.experiments`. Storage is bounded to 4 MiB, validates schema and recomputes the fingerprint, rejects duplicate keys and replaces a target atomically after validation. It is plain JSON, not executable model serialization. SHA-256 detects inconsistent content, not deliberate tampering by someone able to recompute the digest. Use trusted local paths.
+
+## Reviewed baseline workflow (local collaboration preview)
+
+Use `compare_manifests(baseline, candidate, max_final_loss_increase=0.5)` from `neuralcore.experiments`. Both manifests are revalidated, seeds and history lengths must match, and the report records baseline/candidate digests, changed parameter names and final loss delta. Keep reviewed baselines in version control. Dataset equivalence is the caller's responsibility; no hosted experiment registry is implemented.
