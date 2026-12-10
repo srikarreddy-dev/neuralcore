@@ -52,3 +52,19 @@ def test_compare_manifests():
         compare_manifests(a, run_manifest(8, {}, [2, 1]))
     with pytest.raises(ValueError):
         compare_manifests(a, b, True)
+
+
+def test_comparison_evidence():
+    from neuralcore.experiments import comparison_evidence, verify_comparison_evidence
+
+    baseline = run_manifest(7, {"lr": 0.1}, [2, 1])
+    candidate = run_manifest(7, {"lr": 0.2}, [2, 1.5])
+    evidence = comparison_evidence(baseline, candidate, "a" * 64, 0.25)
+    digest = evidence["evidence_sha256"]
+    assert not evidence["passed"]
+    assert verify_comparison_evidence(evidence, digest)
+    assert comparison_evidence(baseline, candidate, "b" * 64, 0.25)["evidence_sha256"] != digest
+    evidence["passed"] = True
+    assert not verify_comparison_evidence(evidence, digest)
+    with pytest.raises(ValueError):
+        comparison_evidence(baseline, candidate, "not-a-digest")
