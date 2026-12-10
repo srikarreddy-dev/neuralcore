@@ -101,3 +101,24 @@ def compare_manifests(baseline, candidate, max_final_loss_increase=0.0):
     return {"schema_version": 1, "baseline_sha256": before["sha256"],
             "candidate_sha256": after["sha256"], "changed_parameters": changes,
             "final_loss_delta": delta, "passed": delta <= max_final_loss_increase}
+
+
+def comparison_evidence(baseline, candidate, dataset_sha256, max_final_loss_increase=0.0):
+    """Bind two validated manifests to a caller-supplied dataset fingerprint."""
+    if (not isinstance(dataset_sha256, str) or len(dataset_sha256) != 64
+            or any(ch not in "0123456789abcdef" for ch in dataset_sha256)):
+        raise ValueError("invalid dataset fingerprint")
+    report = compare_manifests(baseline, candidate, max_final_loss_increase)
+    body = {**report, "dataset_sha256": dataset_sha256,
+            "max_final_loss_increase": max_final_loss_increase}
+    raw = json.dumps(body, sort_keys=True, separators=(",", ":"), allow_nan=False)
+    return {**body, "evidence_sha256": hashlib.sha256(raw.encode()).hexdigest()}
+
+
+def verify_comparison_evidence(evidence, expected_sha256):
+    try:
+        body = {key: value for key, value in evidence.items() if key != "evidence_sha256"}
+        raw = json.dumps(body, sort_keys=True, separators=(",", ":"), allow_nan=False)
+        return evidence["evidence_sha256"] == expected_sha256 == hashlib.sha256(raw.encode()).hexdigest()
+    except (AttributeError, KeyError, TypeError, ValueError, RecursionError):
+        return False

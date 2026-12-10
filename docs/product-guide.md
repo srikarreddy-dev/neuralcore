@@ -48,3 +48,7 @@ Call `save_manifest(manifest, path)` and `load_manifest(path)` from `neuralcore.
 ## Reviewed baseline workflow (local collaboration preview)
 
 Use `compare_manifests(baseline, candidate, max_final_loss_increase=0.5)` from `neuralcore.experiments`. Both manifests are revalidated, seeds and history lengths must match, and the report records baseline/candidate digests, changed parameter names and final loss delta. Keep reviewed baselines in version control. Dataset equivalence is the caller's responsibility; no hosted experiment registry is implemented.
+
+## Audit evidence preview
+
+Call `comparison_evidence(baseline, candidate, dataset_sha256, max_final_loss_increase)` and verify via `verify_comparison_evidence(evidence, expected_sha256)`. Binds validated manifest digests, caller-supplied dataset digest, threshold and result. The library does not read the dataset or establish that training actually used it. Retain an independent evidence digest; no signed lineage or hosted registry.
