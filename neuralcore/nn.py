@@ -72,6 +72,7 @@ class SGD:
         if not math.isfinite(learning_rate) or learning_rate <= 0:
             raise ValueError("learning rate must be finite and positive")
         self.parameters = tuple(parameters)
+        self.learning_rate = learning_rate
         if len({id(parameter) for parameter in self.parameters}) != len(self.parameters):
             raise ValueError("optimizer parameters must be unique")
 
