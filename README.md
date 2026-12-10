@@ -1,24 +1,19 @@
 # NeuralCore
 
-**Python scalar reverse-mode automatic differentiation.**
-
-Version 0.1.0 — AI-assisted educational starter, not a production system.
+A tiny reverse-mode autodiff and neural-network learning framework built from scalar Python operations. No NumPy, PyTorch, GPU or model API is required.
 
 ## Run
-
-Requires Python 3.11+.
 
     python -m pip install -e ".[dev]"
     python -m pytest -q
 
-## Implemented scope
+## v0.2.0
 
-Scalar graph operations, shared-node gradient accumulation, iterative traversal, tanh/ReLU and finite-difference gradient checks. A deterministic linear regression test trains two scalar parameters. Graph values are intended to remain unchanged between forward and backward passes. Gradients reset per backward pass. No tensor engine, GPU, neural network layers or NumPy integration yet.
+- Scalar reverse-mode autodiff with shared-node gradient accumulation.
+- Addition, subtraction, multiplication, division, powers, exp, log, tanh and ReLU.
+- Iterative graph traversal and repeatable gradient reset.
+- Linear layers, Sequential composition, SGD and mean-squared error.
+- Deterministic scalar linear-regression and layer-training tests.
+- Python 3.11–3.13 CI.
 
-## Roadmap to v1.0
-
-NumPy tensors and broadcasting, neural network layers, optimizers, numerical gradient tests, serialization, training demo and measured benchmarks.
-
-Milestones will be tested before being called complete. No paid services or credentials required.
-
-MIT license.
+This is an educational scalar framework, not a tensor library. It has no broadcasting, GPU, vectorized kernels, convolution, batching engine, automatic mixed precision or production numerical guarantees. Parameters are mutable scalar Values and the training loop is intentionally explicit.
