@@ -3,6 +3,12 @@
 import hashlib
 import json
 import math
+import os
+import tempfile
+from pathlib import Path
+
+
+MAX_MANIFEST_BYTES = 4 * 1024 * 1024
 
 
 def run_manifest(seed, hyperparameters, losses):
@@ -31,3 +37,50 @@ def run_manifest(seed, hyperparameters, losses):
                "losses": list(losses)}
     raw = json.dumps(payload, sort_keys=True, separators=(",", ":"), allow_nan=False)
     return {**payload, "sha256": hashlib.sha256(raw.encode()).hexdigest()}
+
+
+def verify_manifest(manifest):
+    """Validate and recompute the canonical manifest; the digest is not authentication."""
+    if not isinstance(manifest, dict) or set(manifest) != {
+        "version", "seed", "hyperparameters", "losses", "sha256"
+    } or type(manifest["version"]) is not int or manifest["version"] != 1:
+        raise ValueError("invalid manifest schema")
+    expected = run_manifest(manifest["seed"], manifest["hyperparameters"], manifest["losses"])
+    if manifest["sha256"] != expected["sha256"]:
+        raise ValueError("manifest fingerprint mismatch")
+    return expected
+
+
+def save_manifest(manifest, target):
+    path = Path(target)
+    raw = json.dumps(verify_manifest(manifest), sort_keys=True, allow_nan=False,
+                     separators=(",", ":")).encode("utf-8")
+    if len(raw) > MAX_MANIFEST_BYTES:
+        raise ValueError("manifest exceeds size limit")
+    temp = None
+    try:
+        with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as handle:
+            temp = handle.name
+            handle.write(raw)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(temp, path)
+    finally:
+        if temp and os.path.exists(temp):
+            os.unlink(temp)
+
+
+def load_manifest(source):
+    def unique(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError("duplicate manifest key")
+            result[key] = value
+        return result
+
+    with Path(source).open("rb") as handle:
+        raw = handle.read(MAX_MANIFEST_BYTES + 1)
+    if len(raw) > MAX_MANIFEST_BYTES:
+        raise ValueError("manifest exceeds size limit")
+    return verify_manifest(json.loads(raw, object_pairs_hook=unique))
