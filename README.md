@@ -1,15 +1,24 @@
 # NeuralCore
 
-**Neural network framework from scratch — Python.**
+**Python scalar reverse-mode automatic differentiation.**
 
-AI-assisted educational portfolio project.
+Version 0.1.0 — AI-assisted educational starter, not a production system.
 
-## Status
+## Run
 
-Repository initialized; implementation and verification are pending. No release or working capability is claimed yet.
+Requires Python 3.11+.
 
-## Planned scope
+    python -m pip install -e ".[dev]"
+    python -m pytest -q
 
-Automatic differentiation, tensors, layers, optimizers and training examples.
+## Implemented scope
 
-Development will proceed through versioned milestones with tests, documented limitations and reproducible examples. No production-readiness claim.
+Scalar graph operations, shared-node gradient accumulation, iterative traversal, tanh/ReLU and finite-difference gradient checks. A deterministic linear regression test trains two scalar parameters. Graph values are intended to remain unchanged between forward and backward passes. Gradients reset per backward pass. No tensor engine, GPU, neural network layers or NumPy integration yet.
+
+## Roadmap to v1.0
+
+NumPy tensors and broadcasting, neural network layers, optimizers, numerical gradient tests, serialization, training demo and measured benchmarks.
+
+Milestones will be tested before being called complete. No paid services or credentials required.
+
+MIT license.
