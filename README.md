@@ -1,31 +1,35 @@
 # NeuralCore
 
-## v0.9.0 development preview
+**A small NumPy-backed autodiff and neural-network learning framework.**  
+**Version:** 1.0.0-rc.1 · **Status:** Release candidate, not a production ML framework.
 
-Vectorized MLP, stable cross entropy, Adam, bounded JSON weights and seeded XOR classification. See [milestones and limits](docs/v0.9.md). AI-assisted educational implementation.
+NeuralCore progresses from scalar reverse-mode automatic differentiation to a small vectorized tensor layer and a reproducible neural-network training example.
 
-## v0.4.0 milestone
+## Capabilities
 
-NumPy-backed `neuralcore.tensor.Tensor` supports broadcast-aware add/multiply/subtract, 2D matrix multiplication, scalar sum/mean, tanh/ReLU and reverse-mode gradients. Finite-difference matrix tests and broadcasting tests cover shared graph edges. Tensor data is read-only by convention; this is not a full tensor framework, optimizer integration, GPU backend or batched matmul implementation.
+- Scalar reverse-mode autodiff with iterative graph traversal.
+- NumPy-backed tensors with broadcasting-aware arithmetic, matrix multiplication, reductions, tanh and ReLU.
+- Dense layers and multi-layer perceptrons.
+- Stable softmax cross-entropy and an Adam optimizer.
+- Bounded JSON weight snapshots with shape validation and atomic replacement.
+- Seeded XOR classification demo and numerical-gradient regression tests.
 
-## v0.3.0 milestone
+## Quick start
 
-Run python -m neuralcore.xor for the seeded 2→4→1 XOR experiment. Full-batch MSE and scalar SGD are used; this is not a general tensor engine.
+Requires Python 3.11+.
 
-A tiny reverse-mode autodiff and neural-network learning framework built from scalar Python operations. No NumPy, PyTorch, GPU or model API is required.
+\`\`\`bash
+python -m pip install -e ".[dev]"
+python -m pytest -q
+python -m neuralcore.tensor_demo
+\`\`\`
 
-## Run
+## Architecture and limits
 
-    python -m pip install -e ".[dev]"
-    python -m pytest -q
+This is an educational framework, not a replacement for PyTorch, JAX or TensorFlow. It has no GPU backend, convolution layers, general tensor broadcasting reductions, batched matrix multiplication, mixed precision, distributed training or production model-serving layer. The XOR example is a tiny correctness demonstration, not evidence of generalization. Weight files do not contain optimizer state and must be loaded only from trusted local sources.
 
-## v0.2.0
+See [v0.9 implementation notes](docs/v0.9.md) and the [v1.0 release gate](docs/v1.0-release-checklist.md).
 
-- Scalar reverse-mode autodiff with shared-node gradient accumulation.
-- Addition, subtraction, multiplication, division, powers, exp, log, tanh and ReLU.
-- Iterative graph traversal and repeatable gradient reset.
-- Linear layers, Sequential composition, SGD and mean-squared error.
-- Deterministic scalar linear-regression and layer-training tests.
-- Python 3.11–3.13 CI.
+## License
 
-This is an educational scalar framework, not a tensor library. It has no broadcasting, GPU, vectorized kernels, convolution, batching engine, automatic mixed precision or production numerical guarantees. Parameters are mutable scalar Values and the training loop is intentionally explicit.
+MIT; see [LICENSE](LICENSE).
