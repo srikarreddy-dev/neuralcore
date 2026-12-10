@@ -1,5 +1,9 @@
 # NeuralCore
 
+## v0.9.0 development preview
+
+Vectorized MLP, stable cross entropy, Adam, bounded JSON weights and seeded XOR classification. See [milestones and limits](docs/v0.9.md). AI-assisted educational implementation.
+
 ## v0.4.0 milestone
 
 NumPy-backed `neuralcore.tensor.Tensor` supports broadcast-aware add/multiply/subtract, 2D matrix multiplication, scalar sum/mean, tanh/ReLU and reverse-mode gradients. Finite-difference matrix tests and broadcasting tests cover shared graph edges. Tensor data is read-only by convention; this is not a full tensor framework, optimizer integration, GPU backend or batched matmul implementation.
