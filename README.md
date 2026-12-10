@@ -1,5 +1,7 @@
 # NeuralCore
 
+[Product guide and edition roadmap](docs/product-guide.md) — usage, limits and planned commercial tiers.
+
 **A small NumPy-backed autodiff and neural-network learning framework.**  
 **Version:** 1.0.0-rc.1 · **Status:** Release candidate, not a production ML framework.
 
