@@ -1,5 +1,9 @@
 # NeuralCore
 
+## v0.3.0 milestone
+
+Run python -m neuralcore.xor for the seeded 2→4→1 XOR experiment. Full-batch MSE and scalar SGD are used; this is not a general tensor engine.
+
 A tiny reverse-mode autodiff and neural-network learning framework built from scalar Python operations. No NumPy, PyTorch, GPU or model API is required.
 
 ## Run
