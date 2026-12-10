@@ -84,3 +84,20 @@ def load_manifest(source):
     if len(raw) > MAX_MANIFEST_BYTES:
         raise ValueError("manifest exceeds size limit")
     return verify_manifest(json.loads(raw, object_pairs_hook=unique))
+
+
+def compare_manifests(baseline, candidate, max_final_loss_increase=0.0):
+    """Compare validated manifests; caller must establish equivalent datasets."""
+    if type(max_final_loss_increase) not in (int, float) or not 0 <= max_final_loss_increase <= 1e100:
+        raise ValueError("invalid loss threshold")
+    before, after = verify_manifest(baseline), verify_manifest(candidate)
+    if before["seed"] != after["seed"] or len(before["losses"]) != len(after["losses"]):
+        raise ValueError("compare equivalent seeds and training lengths")
+    changes = sorted(key for key in before["hyperparameters"].keys() | after["hyperparameters"].keys()
+                     if key not in before["hyperparameters"] or key not in after["hyperparameters"]
+                     or type(before["hyperparameters"][key]) is not type(after["hyperparameters"][key])
+                     or before["hyperparameters"][key] != after["hyperparameters"][key])
+    delta = after["losses"][-1] - before["losses"][-1]
+    return {"schema_version": 1, "baseline_sha256": before["sha256"],
+            "candidate_sha256": after["sha256"], "changed_parameters": changes,
+            "final_loss_delta": delta, "passed": delta <= max_final_loss_increase}
