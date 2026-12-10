@@ -1,5 +1,9 @@
 # NeuralCore
 
+## v0.4.0 milestone
+
+NumPy-backed `neuralcore.tensor.Tensor` supports broadcast-aware add/multiply/subtract, 2D matrix multiplication, scalar sum/mean, tanh/ReLU and reverse-mode gradients. Finite-difference matrix tests and broadcasting tests cover shared graph edges. Tensor data is read-only by convention; this is not a full tensor framework, optimizer integration, GPU backend or batched matmul implementation.
+
 ## v0.3.0 milestone
 
 Run python -m neuralcore.xor for the seeded 2→4→1 XOR experiment. Full-batch MSE and scalar SGD are used; this is not a general tensor engine.
