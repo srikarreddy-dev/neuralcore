@@ -52,3 +52,7 @@ Use `compare_manifests(baseline, candidate, max_final_loss_increase=0.5)` from `
 ## Audit evidence preview
 
 Call `comparison_evidence(baseline, candidate, dataset_sha256, max_final_loss_increase)` and verify via `verify_comparison_evidence(evidence, expected_sha256)`. Binds validated manifest digests, caller-supplied dataset digest, threshold and result. The library does not read the dataset or establish that training actually used it. Retain an independent evidence digest; no signed lineage or hosted registry.
+
+## Release source inventory
+
+Run `python3 tools/release_inventory.py > /tmp/source-inventory.json` from a clean repository root and `python3 tools/release_inventory.py --verify /tmp/source-inventory.json` against the same revision. CI tests the inventory tool and archives a bounded, deterministic manifest of tracked regular files, Git blob IDs and SHA-256 hashes of checkout bytes. Dirty tracked files and unsupported file types fail closed; untracked files are intentionally excluded. This requires a trusted checkout with no concurrent writer, and line-ending conversion can change hashes. It is a source inventory, not a dependency SBOM, signed provenance, reproducible binary build or security certification. Retain the manifest independently.
